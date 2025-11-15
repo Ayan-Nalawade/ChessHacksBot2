@@ -8,8 +8,16 @@ from chess import Move
 from .utils import GameContext, chess_manager
 
 
+
 rng = random.Random()
 
+board = chess.Board()
+
+# Wrap it in a DummyContext
+ctx = DummyContext(board)
+
+# Call your bot
+move = random_bot(ctx)
 
 def _get_legal_moves(ctx: GameContext) -> List[Move]:
     """Return a cached list of the current legal moves."""
